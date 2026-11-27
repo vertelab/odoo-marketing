@@ -3,7 +3,7 @@
 
 {
     'name': 'Marketing Core',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'category': 'Marketing',
     'summary': 'Marketing skill registry, AARRR plans, idea bank, KPIs.',
     'description': '''

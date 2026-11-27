@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Bas-sektion för Marketing-inställningar (Odoo 18 <app>-struktur).
-         world_settings.xml (marketing_world) ärver denna app. -->
+         world_settings.xml (marketing_world) ärver denna app.
+
+         notApp="1": appen är en TOM behållare. Den fylls av en modul som
+         ärver in i den (marketing_world), och renderas därför inte förrän
+         någon sådan modul är installerad. Utan flaggan blir <app> tom i
+         kompilatorn, Owl får inga slots och Settings-sidan kraschar med
+         "Invalid props for component 'SettingsApp': 'slots' is missing".
+
+         Samma mönster som core: sale sätter notApp="1" på Sales-appen,
+         sale_management slår av det med notApp="0" när den fyller den. -->
     <record id="res_config_settings_view_form_marketing" model="ir.ui.view">
         <field name="name">res.config.settings.view.form.marketing</field>
         <field name="model">res.config.settings</field>
@@ -9,6 +18,7 @@
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
                 <app data-string="Marketing" string="Marketing" name="marketing"
+                     notApp="1"
                      groups="marketing_core.group_marketing_manager">
                 </app>
             </xpath>

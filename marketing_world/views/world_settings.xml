@@ -37,6 +37,24 @@
         </field>
     </record>
 
+    <!-- Slå PÅ appen: marketing_core sätter notApp="1" på behållaren
+         eftersom den är tom utan oss. Nu när vi fyller den ska den renderas.
+         Samma mönster som sale_management gör mot sale.
+
+         priority=1: attributändringen måste köras innan de vyer som lägger
+         innehåll i appen, annars kan kompilatorn hinna se notApp="1" först. -->
+    <record id="view_marketing_app_enable" model="ir.ui.view">
+        <field name="name">marketing.settings.app.enable</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="marketing_core.res_config_settings_view_form_marketing"/>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='marketing']" position="attributes">
+                <attribute name="notApp">0</attribute>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Dölj fält på modellen (behövs inte i formen direkt) -->
     <record id="view_world_monitor_settings_inherit" model="ir.ui.view">
         <field name="name">world.monitor.settings.inherit</field>
